@@ -1,17 +1,22 @@
-//
-//  harnessApp.swift
-//  harness
-//
-//  Created by Neil Jaitly on 5/25/26.
-//
-
+import SwiftData
 import SwiftUI
 
 @main
-struct harnessApp: App {
+struct HarnessApp: App {
+    private let modelContainer: ModelContainer
+
+    init() {
+        do {
+            modelContainer = try HarnessModelContainer.make()
+        } catch {
+            fatalError("Failed to create ModelContainer: \(error)")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppRootView()
         }
+        .modelContainer(modelContainer)
     }
 }

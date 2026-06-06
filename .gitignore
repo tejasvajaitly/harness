@@ -1,0 +1,11 @@
+# Xcode / Swift
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Local tooling
+.icon-gen/
+
+# macOS
+.DS_Store

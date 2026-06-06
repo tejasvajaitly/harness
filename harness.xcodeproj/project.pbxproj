@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2A34B2BA2FD119B1005BF2E9 /* SwiftAISDK in Frameworks */ = {isa = PBXBuildFile; productRef = 2A2C80012FC5088A00A1B194 /* SwiftAISDK */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		2A2C7F052FC5088A00A1B194 /* harness.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = harness.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A34B2BA2FD119B1005BF2E9 /* SwiftAISDK in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +57,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2A2C7F102FC5088A00A1B194 /* Build configuration list for PBXNativeTarget "harness" */;
 			buildPhases = (
+				2A2C80102FC5088A00A1B194 /* Set Dev API Host */,
 				2A2C7F012FC5088A00A1B194 /* Sources */,
 				2A2C7F022FC5088A00A1B194 /* Frameworks */,
 				2A2C7F032FC5088A00A1B194 /* Resources */,
@@ -65,6 +71,7 @@
 			);
 			name = harness;
 			packageProductDependencies = (
+				2A2C80012FC5088A00A1B194 /* SwiftAISDK */,
 			);
 			productName = harness;
 			productReference = 2A2C7F052FC5088A00A1B194 /* harness.app */;
@@ -94,6 +101,9 @@
 			);
 			mainGroup = 2A2C7EFC2FC5088A00A1B194;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2A2C80002FC5088A00A1B194 /* XCRemoteSwiftPackageReference "swift-ai-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2A2C7F062FC5088A00A1B194 /* Products */;
 			projectDirPath = "";
@@ -113,6 +123,29 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		2A2C80102FC5088A00A1B194 /* Set Dev API Host */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Set Dev API Host";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/harness/Support/HarnessAPIHost.generated.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nOUT=\"${SRCROOT}/harness/Support/HarnessAPIHost.generated.swift\"\nHOST=\"127.0.0.1\"\nif [ \"${CONFIGURATION}\" = \"Debug\" ]; then\n  for IFACE in en0 en1; do\n    CANDIDATE=$(ipconfig getifaddr \"${IFACE}\" 2>/dev/null || true)\n    if [ -n \"${CANDIDATE}\" ]; then\n      HOST=\"${CANDIDATE}\"\n      break\n    fi\n  done\nfi\nprintf '%s\\n' \\\n  '// Generated at build time — do not edit.' \\\n  'import Foundation' \\\n  '' \\\n  'enum HarnessAPIHost {' \\\n  \"    static let developmentBaseURL = \\\"http://${HOST}:3000\\\"\" \\\n  '}' \\\n  > \"${OUT}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		2A2C7F012FC5088A00A1B194 /* Sources */ = {
@@ -163,7 +196,7 @@
 				DEVELOPMENT_TEAM = FQL3SYMHW4;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -256,6 +289,9 @@
 				DEVELOPMENT_TEAM = FQL3SYMHW4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Harness uses the microphone so you can speak to your assistant.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Harness converts your speech to text for the assistant.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -288,6 +324,9 @@
 				DEVELOPMENT_TEAM = FQL3SYMHW4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Harness uses the microphone so you can speak to your assistant.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Harness converts your speech to text for the assistant.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -332,6 +371,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2A2C80002FC5088A00A1B194 /* XCRemoteSwiftPackageReference "swift-ai-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/teunlao/swift-ai-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.17.6;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2A2C80012FC5088A00A1B194 /* SwiftAISDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A2C80002FC5088A00A1B194 /* XCRemoteSwiftPackageReference "swift-ai-sdk" */;
+			productName = SwiftAISDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2A2C7EFD2FC5088A00A1B194 /* Project object */;
 }
