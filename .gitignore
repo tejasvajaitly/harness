@@ -6,6 +6,20 @@ xcuserdata/
 
 # Local tooling
 .icon-gen/
+tmp/
+__pycache__/
+*.pyc
+harness/Config/StytchAuth.local.xcconfig
+.env
+.env.local
+
+# Oversized local 3D source assets
+*.blend
+*.blend1
+assets/mannequin_from_base/*.obj
+assets/mannequin_from_base/*.usda
+assets/mannequin_from_base/*.usdz
+assets/mannequin_variants/*_realistic.usdz
 
 # macOS
 .DS_Store

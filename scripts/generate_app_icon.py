@@ -6,66 +6,58 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageOps
 
 SIZE = 1024
-BLACK = (0, 0, 0)
-ACCENT = (255, 83, 7)  # #FF5307
-WHITE = (255, 255, 255)
+LOGO_SCALE_RATIO = 0.76
+BLACK = (0, 0, 0, 255)
+WHITE = (255, 255, 255, 255)
 
-# SF Pro Display Bold — system sans for large display sizes (1024px icon).
-FONT_PATH = Path("/Library/Fonts/SF-Pro-Display-Bold.otf")
-FONT_NAME = "SF Pro Display Bold"
-
-# ~50% of canvas width (was ~58%); fits iOS squircle safe area with breathing room.
-GLYPH_WIDTH_RATIO = 0.50
-
-OUT_DIR = Path(__file__).resolve().parents[1] / "harness" / "Assets.xcassets" / "AppIcon.appiconset"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SOURCE_PATH = REPO_ROOT / "assets" / "app_logo" / "mars.png"
+OUT_DIR = REPO_ROOT / "harness" / "Assets.xcassets" / "AppIcon.appiconset"
 
 
-def load_font(size: int) -> ImageFont.FreeTypeFont:
-    if not FONT_PATH.exists():
-        raise FileNotFoundError(f"{FONT_NAME} not found at {FONT_PATH}")
-    return ImageFont.truetype(str(FONT_PATH), size=size)
+def load_logo() -> Image.Image:
+    if not SOURCE_PATH.exists():
+        raise FileNotFoundError(f"Logo source not found at {SOURCE_PATH}")
+    return Image.open(SOURCE_PATH).convert("RGBA")
 
 
-def measure_glyph(font: ImageFont.FreeTypeFont, text: str) -> tuple[int, int, tuple[int, int, int, int]]:
-    """Return (width, height, bbox) using the same anchor as draw.text below."""
-    bbox = font.getbbox(text, anchor="mm")
-    return bbox[2] - bbox[0], bbox[3] - bbox[1], bbox
+def square_logo(logo: Image.Image) -> Image.Image:
+    side = max(logo.size)
+    canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    offset = ((side - logo.width) // 2, (side - logo.height) // 2)
+    canvas.alpha_composite(logo, offset)
+
+    logo_size = int(SIZE * LOGO_SCALE_RATIO)
+    logo_canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    resized = canvas.resize((logo_size, logo_size), Image.Resampling.LANCZOS)
+    logo_offset = ((SIZE - logo_size) // 2, (SIZE - logo_size) // 2)
+    logo_canvas.alpha_composite(resized, logo_offset)
+    return logo_canvas
 
 
-def find_font_size(target_width: int, text: str = "H") -> ImageFont.FreeTypeFont:
-    lo, hi = 200, 900
-    best = load_font(lo)
-    while lo <= hi:
-        mid = (lo + hi) // 2
-        font = load_font(mid)
-        width, _, _ = measure_glyph(font, text)
-        if width <= target_width:
-            best = font
-            lo = mid + 1
-        else:
-            hi = mid - 1
-    return best
+def color_icon(logo: Image.Image) -> Image.Image:
+    image = Image.new("RGBA", (SIZE, SIZE), BLACK)
+    image.alpha_composite(logo)
+    return image.convert("RGB")
 
 
-def render_icon(
-    background: tuple[int, int, int],
-    glyph_color: tuple[int, int, int],
-    filename: str,
-) -> Path:
-    target_width = int(SIZE * GLYPH_WIDTH_RATIO)
-    font = find_font_size(target_width)
-    glyph = "H"
+def tinted_icon(logo: Image.Image) -> Image.Image:
+    alpha = logo.getchannel("A")
+    grayscale = ImageOps.grayscale(logo)
+    contrast = ImageOps.autocontrast(grayscale)
+    monochrome = Image.new("RGBA", (SIZE, SIZE), WHITE)
+    monochrome.putalpha(ImageChops.multiply(alpha, contrast))
 
-    img = Image.new("RGB", (SIZE, SIZE), background)
-    draw = ImageDraw.Draw(img)
+    image = Image.new("RGBA", (SIZE, SIZE), BLACK)
+    image.alpha_composite(monochrome)
+    return image.convert("RGB")
 
-    # anchor="mm" centers the glyph ink bbox at (x, y). Do not use top-left
-    # positioning: PIL's default anchor is "la" (left ascender), so treating
-    # getbbox extents as a top-left box shifts the H downward (~17% on SF Pro).
-    draw.text((SIZE // 2, SIZE // 2), glyph, font=font, fill=glyph_color, anchor="mm")
+
+def render_icon(source: Image.Image, filename: str, *, tinted: bool = False) -> Path:
+    img = tinted_icon(source) if tinted else color_icon(source)
 
     out_path = OUT_DIR / filename
     img.save(out_path, format="PNG", optimize=True)
@@ -84,21 +76,17 @@ def verify_png(path: Path) -> dict:
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    source = square_logo(load_logo())
 
-    specs: list[tuple[tuple[int, int, int], tuple[int, int, int], str]] = [
-        (BLACK, ACCENT, "AppIcon-black-bg.png"),
-        (BLACK, ACCENT, "AppIcon-Dark.png"),
-        (BLACK, WHITE, "AppIcon-Tinted.png"),
+    specs: list[tuple[str, bool]] = [
+        ("AppIcon-black-bg.png", False),
+        ("AppIcon-Dark.png", False),
+        ("AppIcon-Tinted.png", True),
     ]
 
-    paths = [render_icon(bg, glyph, name) for bg, glyph, name in specs]
-
-    font = find_font_size(int(SIZE * GLYPH_WIDTH_RATIO))
-    glyph_w, _, _ = measure_glyph(font, "H")
-    glyph_pct = round(100 * glyph_w / SIZE, 1)
-
-    print(f"Font: {FONT_NAME} ({FONT_PATH})")
-    print(f"Glyph width: {glyph_w}px ({glyph_pct}% of {SIZE}px canvas)")
+    paths = [render_icon(source, name, tinted=tinted) for name, tinted in specs]
+    print(f"Logo source: {SOURCE_PATH}")
+    print(f"Logo scale: {round(100 * LOGO_SCALE_RATIO)}% of {SIZE}px canvas")
 
     for path in paths:
         info = verify_png(path)

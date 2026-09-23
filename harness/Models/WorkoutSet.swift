@@ -7,7 +7,8 @@ final class WorkoutSet {
     @Attribute(.unique) var id: UUID
     var setNumber: Int
     var reps: Int
-    var weightKg: Double
+    /// Always stored in pounds for charts and comparisons.
+    var weightLb: Double
     var rpe: Double?
     var userComment: String?
     var loggedAt: Date
@@ -19,7 +20,7 @@ final class WorkoutSet {
         sessionExercise: SessionExercise? = nil,
         setNumber: Int,
         reps: Int,
-        weightKg: Double,
+        weightLb: Double,
         rpe: Double? = nil,
         userComment: String? = nil,
         loggedAt: Date = .now
@@ -28,7 +29,7 @@ final class WorkoutSet {
         self.sessionExercise = sessionExercise
         self.setNumber = setNumber
         self.reps = reps
-        self.weightKg = weightKg
+        self.weightLb = weightLb
         self.rpe = rpe
         self.userComment = userComment
         self.loggedAt = loggedAt

@@ -1,6 +1,7 @@
 import AISDKProvider
 import Foundation
 import SwiftAISDK
+import StytchCore
 
 /// Client-side mirror of Vercel AI SDK `DefaultChatTransport` + `parseJsonEventStream`.
 ///
@@ -24,8 +25,13 @@ struct HarnessHTTPChatTransport {
     }
 
     func streamChunks(requestBody: Data) async throws -> AsyncThrowingStream<AnyUIMessageChunk, Error> {
+        guard let sessionToken = StytchClient.sessions.sessionToken?.value else {
+            throw HarnessAssistantError.notAuthenticated
+        }
+
         var request = URLRequest(url: apiURL)
         request.httpMethod = "POST"
+        request.setValue("Bearer \(sessionToken)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
         request.httpBody = requestBody
@@ -48,9 +54,11 @@ struct HarnessHTTPChatTransport {
             var errorBody = ""
             for try await line in bytes.lines {
                 errorBody += line
+                if errorBody.utf8.count >= 16_000 { break }
             }
             throw HarnessAssistantError.chatStreamFailed(
-                errorBody.isEmpty ? "Chat API returned status \(http.statusCode)." : errorBody
+                Self.serverErrorMessage(from: errorBody)
+                    ?? "Chat API returned status \(http.statusCode)."
             )
         }
 
@@ -77,5 +85,17 @@ struct HarnessHTTPChatTransport {
                 task.cancel()
             }
         }
+    }
+
+    private static func serverErrorMessage(from body: String) -> String? {
+        struct ErrorPayload: Decodable { let error: String }
+
+        let trimmed = body.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        if let data = trimmed.data(using: .utf8),
+           let payload = try? JSONDecoder().decode(ErrorPayload.self, from: data) {
+            return payload.error
+        }
+        return String(trimmed.prefix(500))
     }
 }

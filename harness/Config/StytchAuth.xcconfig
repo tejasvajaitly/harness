@@ -1,0 +1,3 @@
+STYTCH_PUBLIC_TOKEN = __STYTCH_PUBLIC_TOKEN__
+
+#include? "StytchAuth.local.xcconfig"

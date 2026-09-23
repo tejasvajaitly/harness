@@ -10,6 +10,7 @@ enum HarnessBootstrapPhase: Equatable {
 @MainActor
 final class HarnessAppCoordinator {
     var phase: HarnessBootstrapPhase = .loading
+    let auth = HarnessAuthenticationService()
 
     private var hasBootstrapped = false
 
@@ -18,6 +19,7 @@ final class HarnessAppCoordinator {
         hasBootstrapped = true
 
         phase = .loading
+        await auth.configure()
         phase = .ready
     }
 

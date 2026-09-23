@@ -8,16 +8,110 @@
 
 /* Begin PBXBuildFile section */
 		2A34B2BA2FD119B1005BF2E9 /* SwiftAISDK in Frameworks */ = {isa = PBXBuildFile; productRef = 2A2C80012FC5088A00A1B194 /* SwiftAISDK */; };
+		2A34B2BB2FD119B1005BF2E9 /* AISDKProvider in Frameworks */ = {isa = PBXBuildFile; productRef = 2A34B2BC2FD119B1005BF2E9 /* AISDKProvider */; };
+		8B9E10012FD2000000A1B194 /* HarnessLiveActivityExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 8B9E10002FD2000000A1B194 /* HarnessLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8BB000898EB3189124CD1 /* harness/Models/WorkoutSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA03F83FF4D92AF8D52B /* harness/Models/WorkoutSet.swift */; };
+		8BB18887E84BD54757B7E /* harness/BootstrapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA1E0823074DB7EF6561 /* harness/BootstrapView.swift */; };
+		8BB1AF1F366111888FBC8 /* harness/Services/HarnessWorkoutLiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAE02D72F0FC53D07E4C /* harness/Services/HarnessWorkoutLiveActivityManager.swift */; };
+		8BB1B84999726ABE994AA /* harness/Models/SessionExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAD338B44864BA00F987 /* harness/Models/SessionExercise.swift */; };
+		8BB312E57056AE2495625 /* harness/AppRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA132750C65E5AE45C13 /* harness/AppRootView.swift */; };
+		8BB38277222D63E046FD0 /* harness/Services/Backend/HarnessBackendChatClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA45FC8A1409419C8638 /* harness/Services/Backend/HarnessBackendChatClient.swift */; };
+		8BB39B1E5099B72015A58 /* harness/Models/WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAA5055E3E04281B8A15 /* harness/Models/WorkoutSession.swift */; };
+		8BB3AD1E5F8DF5954F5AD /* harness/App/HarnessModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA70EADBF7D268B8F63D /* harness/App/HarnessModelContainer.swift */; };
+		8BB461AA63E1B67C6ABCE /* harness/AssistantHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAB6236F8BCDC256EE12 /* harness/AssistantHomeView.swift */; };
+		8BB523258CE50A96132A6 /* harness/Services/Backend/HarnessUIMessageChunkDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA55486C565EB6C85806 /* harness/Services/Backend/HarnessUIMessageChunkDecoder.swift */; };
+		8BB5A9FFCF13CA1D59E4A /* harness/Services/Backend/HarnessHTTPChatTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA7B6777D649F14B984A /* harness/Services/Backend/HarnessHTTPChatTransport.swift */; };
+		8BB6A91C4A29E3F8D1C44001 /* harness/Support/HarnessWorkoutControlsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA6A91C4A29E3F8D1C44001 /* harness/Support/HarnessWorkoutControlsState.swift */; };
+		8BB7065BC2E287960CA54 /* harness/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA63F8925071A904F103 /* harness/RootView.swift */; };
+		8BB8B036E4968C4E60A42 /* harness/HarnessAppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAE0C1060466D0FA3620 /* harness/HarnessAppCoordinator.swift */; };
+		8BB8EBD9FCD5C6F1433C1 /* harness/Support/HarnessWorkoutSessionLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAB492815733F45B4708 /* harness/Support/HarnessWorkoutSessionLifecycle.swift */; };
+		8BB0DADA0000000000000001 /* harness/Support/HarnessPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA0DADA0000000000000001 /* harness/Support/HarnessPersistence.swift */; };
+		8BB0BACC0000000000000001 /* harness/Support/HarnessBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA0BACC0000000000000001 /* harness/Support/HarnessBackup.swift */; };
+		8BB0BACC0000000000000002 /* harness/Views/DataBackupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA0BACC0000000000000002 /* harness/Views/DataBackupView.swift */; };
+		8BBA55E7CA7A10C000001001 /* harness/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8BAA55E7CA7A10C000001001 /* harness/Assets.xcassets */; };
+		8BBAAB063E637617E648E /* harness/Models/Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA0B3968D56081043EBC /* harness/Models/Exercise.swift */; };
+		8BBB8D8DAA1C03D5698EE /* harness/Views/Session/HarnessActiveSessionBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA70150E570B3855FDA1 /* harness/Views/Session/HarnessActiveSessionBanner.swift */; };
+		8BBBFA7949325B4516143 /* harness/harnessApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA60A6178830596A7ED4 /* harness/harnessApp.swift */; };
+		8BBCB3C1A7EFC513B4AE9 /* harness/AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA3B1D9E32F839A19608 /* harness/AppTheme.swift */; };
+		8BBD9D728E64E03E6308F /* harness/Services/Backend/HarnessUIMessageAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAAD4EBAA0D71A830DA4 /* harness/Services/Backend/HarnessUIMessageAdapter.swift */; };
+		8BBE1BF0CD0CF4326583E /* harness/Support/HarnessAPIConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAE9F0071042074BE38B /* harness/Support/HarnessAPIConfig.swift */; };
+		8BBE7B5A3649139A0C769 /* harness/HarnessAssistantError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAC45461EE2DFEEB431B /* harness/HarnessAssistantError.swift */; };
+		8BBEA16506B50A1C63BB5 /* harness/Support/HarnessWorkoutLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA5E75F10EBB76BC6548 /* harness/Support/HarnessWorkoutLiveActivityAttributes.swift */; };
+		8BBFED937411804B1E6F7 /* harness/Services/WorkoutSessionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAF82EC8220BDF6ACF1A /* harness/Services/WorkoutSessionEngine.swift */; };
+		8BC100012FE0000000000001 /* harness/Auth/HarnessAuthConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC200012FE0000000000001 /* harness/Auth/HarnessAuthConfiguration.swift */; };
+		8BC100052FE0000000000001 /* harness/Auth/HarnessAuthenticationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC200052FE0000000000001 /* harness/Auth/HarnessAuthenticationService.swift */; };
+		8BC100062FE0000000000001 /* harness/Auth/HarnessAuthenticationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC200062FE0000000000001 /* harness/Auth/HarnessAuthenticationView.swift */; };
+		8BC100072FE0000000000001 /* StytchCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8BC500012FE0000000000001 /* StytchCore */; };
+		8BC310012FE1000000000001 /* harness/Models/OnboardingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC300012FE1000000000001 /* harness/Models/OnboardingState.swift */; };
+		8BC310022FE1000000000001 /* harness/Models/WorkoutRoutineDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC300022FE1000000000001 /* harness/Models/WorkoutRoutineDay.swift */; };
+		8BC310032FE1000000000001 /* harness/Models/WorkoutRoutineExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC300032FE1000000000001 /* harness/Models/WorkoutRoutineExercise.swift */; };
+		8BC310042FE1000000000001 /* harness/Views/Onboarding/OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC300042FE1000000000001 /* harness/Views/Onboarding/OnboardingFlowView.swift */; };
+		8BDF00012FE28A0000000001 /* harness/Fonts/CormorantGaramond-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8BDF00002FE28A0000000001 /* harness/Fonts/CormorantGaramond-Italic.ttf */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8B9E10022FD2000000A1B194 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8B9E10012FD2000000A1B194 /* HarnessLiveActivityExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2A2C7F052FC5088A00A1B194 /* harness.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = harness.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B9E10002FD2000000A1B194 /* HarnessLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HarnessLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8BA03F83FF4D92AF8D52B /* harness/Models/WorkoutSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Models/WorkoutSet.swift; sourceTree = SOURCE_ROOT; };
+		8BA0B3968D56081043EBC /* harness/Models/Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Models/Exercise.swift; sourceTree = SOURCE_ROOT; };
+		8BA132750C65E5AE45C13 /* harness/AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/AppRootView.swift; sourceTree = SOURCE_ROOT; };
+		8BA1E0823074DB7EF6561 /* harness/BootstrapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/BootstrapView.swift; sourceTree = SOURCE_ROOT; };
+		8BA3B1D9E32F839A19608 /* harness/AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/AppTheme.swift; sourceTree = SOURCE_ROOT; };
+		8BA45FC8A1409419C8638 /* harness/Services/Backend/HarnessBackendChatClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Services/Backend/HarnessBackendChatClient.swift; sourceTree = SOURCE_ROOT; };
+		8BA55486C565EB6C85806 /* harness/Services/Backend/HarnessUIMessageChunkDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Services/Backend/HarnessUIMessageChunkDecoder.swift; sourceTree = SOURCE_ROOT; };
+		8BA5E75F10EBB76BC6548 /* harness/Support/HarnessWorkoutLiveActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Support/HarnessWorkoutLiveActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
+		8BA6A91C4A29E3F8D1C44001 /* harness/Support/HarnessWorkoutControlsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Support/HarnessWorkoutControlsState.swift; sourceTree = SOURCE_ROOT; };
+		8BA60A6178830596A7ED4 /* harness/harnessApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/harnessApp.swift; sourceTree = SOURCE_ROOT; };
+		8BA63F8925071A904F103 /* harness/RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/RootView.swift; sourceTree = SOURCE_ROOT; };
+		8BA70150E570B3855FDA1 /* harness/Views/Session/HarnessActiveSessionBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Views/Session/HarnessActiveSessionBanner.swift; sourceTree = SOURCE_ROOT; };
+		8BA70EADBF7D268B8F63D /* harness/App/HarnessModelContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/App/HarnessModelContainer.swift; sourceTree = SOURCE_ROOT; };
+		8BA7B6777D649F14B984A /* harness/Services/Backend/HarnessHTTPChatTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Services/Backend/HarnessHTTPChatTransport.swift; sourceTree = SOURCE_ROOT; };
+		8BAA5055E3E04281B8A15 /* harness/Models/WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Models/WorkoutSession.swift; sourceTree = SOURCE_ROOT; };
+		8BAA55E7CA7A10C000001001 /* harness/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = harness/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		8BAAD4EBAA0D71A830DA4 /* harness/Services/Backend/HarnessUIMessageAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Services/Backend/HarnessUIMessageAdapter.swift; sourceTree = SOURCE_ROOT; };
+		8BAB492815733F45B4708 /* harness/Support/HarnessWorkoutSessionLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Support/HarnessWorkoutSessionLifecycle.swift; sourceTree = SOURCE_ROOT; };
+		8BA0DADA0000000000000001 /* harness/Support/HarnessPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Support/HarnessPersistence.swift; sourceTree = SOURCE_ROOT; };
+		8BA0BACC0000000000000001 /* harness/Support/HarnessBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Support/HarnessBackup.swift; sourceTree = SOURCE_ROOT; };
+		8BA0BACC0000000000000002 /* harness/Views/DataBackupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Views/DataBackupView.swift; sourceTree = SOURCE_ROOT; };
+		8BAB6236F8BCDC256EE12 /* harness/AssistantHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/AssistantHomeView.swift; sourceTree = SOURCE_ROOT; };
+		8BAC45461EE2DFEEB431B /* harness/HarnessAssistantError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/HarnessAssistantError.swift; sourceTree = SOURCE_ROOT; };
+		8BAD338B44864BA00F987 /* harness/Models/SessionExercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Models/SessionExercise.swift; sourceTree = SOURCE_ROOT; };
+		8BAE02D72F0FC53D07E4C /* harness/Services/HarnessWorkoutLiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Services/HarnessWorkoutLiveActivityManager.swift; sourceTree = SOURCE_ROOT; };
+		8BAE0C1060466D0FA3620 /* harness/HarnessAppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/HarnessAppCoordinator.swift; sourceTree = SOURCE_ROOT; };
+		8BAE9F0071042074BE38B /* harness/Support/HarnessAPIConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Support/HarnessAPIConfig.swift; sourceTree = SOURCE_ROOT; };
+		8BAF82EC8220BDF6ACF1A /* harness/Services/WorkoutSessionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Services/WorkoutSessionEngine.swift; sourceTree = SOURCE_ROOT; };
+		8BC200012FE0000000000001 /* harness/Auth/HarnessAuthConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Auth/HarnessAuthConfiguration.swift; sourceTree = SOURCE_ROOT; };
+		8BC200052FE0000000000001 /* harness/Auth/HarnessAuthenticationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Auth/HarnessAuthenticationService.swift; sourceTree = SOURCE_ROOT; };
+		8BC200062FE0000000000001 /* harness/Auth/HarnessAuthenticationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Auth/HarnessAuthenticationView.swift; sourceTree = SOURCE_ROOT; };
+		8BC200072FE0000000000001 /* harness/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = harness/Info.plist; sourceTree = SOURCE_ROOT; };
+		8BC200082FE0000000000001 /* harness/harness.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = harness/harness.entitlements; sourceTree = SOURCE_ROOT; };
+		8BC200092FE0000000000001 /* harness/Config/StytchAuth.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = harness/Config/StytchAuth.xcconfig; sourceTree = SOURCE_ROOT; };
+		8BC2000A2FE000000000001 /* harness/Config/StytchAuth.local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = harness/Config/StytchAuth.local.xcconfig.example; sourceTree = SOURCE_ROOT; };
+		8BC300012FE1000000000001 /* harness/Models/OnboardingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Models/OnboardingState.swift; sourceTree = SOURCE_ROOT; };
+		8BC300022FE1000000000001 /* harness/Models/WorkoutRoutineDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Models/WorkoutRoutineDay.swift; sourceTree = SOURCE_ROOT; };
+		8BC300032FE1000000000001 /* harness/Models/WorkoutRoutineExercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Models/WorkoutRoutineExercise.swift; sourceTree = SOURCE_ROOT; };
+		8BC300042FE1000000000001 /* harness/Views/Onboarding/OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = harness/Views/Onboarding/OnboardingFlowView.swift; sourceTree = SOURCE_ROOT; };
+		8BDF00002FE28A0000000001 /* harness/Fonts/CormorantGaramond-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "harness/Fonts/CormorantGaramond-Italic.ttf"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		2A2C7F072FC5088A00A1B194 /* harness */ = {
+		8B9E10032FD2000000A1B194 /* HarnessLiveActivityExtension */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = harness;
+			path = HarnessLiveActivityExtension;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -27,7 +121,16 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8BC100072FE0000000000001 /* StytchCore in Frameworks */,
+				2A34B2BB2FD119B1005BF2E9 /* AISDKProvider in Frameworks */,
 				2A34B2BA2FD119B1005BF2E9 /* SwiftAISDK in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B9E10062FD2000000A1B194 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -37,6 +140,7 @@
 		2A2C7EFC2FC5088A00A1B194 = {
 			isa = PBXGroup;
 			children = (
+				8B9E10032FD2000000A1B194 /* HarnessLiveActivityExtension */,
 				2A2C7F072FC5088A00A1B194 /* harness */,
 				2A2C7F062FC5088A00A1B194 /* Products */,
 			);
@@ -46,8 +150,56 @@
 			isa = PBXGroup;
 			children = (
 				2A2C7F052FC5088A00A1B194 /* harness.app */,
+				8B9E10002FD2000000A1B194 /* HarnessLiveActivityExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		2A2C7F072FC5088A00A1B194 /* harness */ = {
+			isa = PBXGroup;
+			children = (
+				8BA70EADBF7D268B8F63D /* harness/App/HarnessModelContainer.swift */,
+				8BA132750C65E5AE45C13 /* harness/AppRootView.swift */,
+				8BA3B1D9E32F839A19608 /* harness/AppTheme.swift */,
+				8BAB6236F8BCDC256EE12 /* harness/AssistantHomeView.swift */,
+				8BA1E0823074DB7EF6561 /* harness/BootstrapView.swift */,
+				8BAE0C1060466D0FA3620 /* harness/HarnessAppCoordinator.swift */,
+				8BAC45461EE2DFEEB431B /* harness/HarnessAssistantError.swift */,
+				8BA0B3968D56081043EBC /* harness/Models/Exercise.swift */,
+				8BC300012FE1000000000001 /* harness/Models/OnboardingState.swift */,
+				8BC300022FE1000000000001 /* harness/Models/WorkoutRoutineDay.swift */,
+				8BC300032FE1000000000001 /* harness/Models/WorkoutRoutineExercise.swift */,
+				8BAD338B44864BA00F987 /* harness/Models/SessionExercise.swift */,
+				8BAA5055E3E04281B8A15 /* harness/Models/WorkoutSession.swift */,
+				8BA03F83FF4D92AF8D52B /* harness/Models/WorkoutSet.swift */,
+				8BA63F8925071A904F103 /* harness/RootView.swift */,
+				8BA45FC8A1409419C8638 /* harness/Services/Backend/HarnessBackendChatClient.swift */,
+				8BA7B6777D649F14B984A /* harness/Services/Backend/HarnessHTTPChatTransport.swift */,
+				8BAAD4EBAA0D71A830DA4 /* harness/Services/Backend/HarnessUIMessageAdapter.swift */,
+				8BA55486C565EB6C85806 /* harness/Services/Backend/HarnessUIMessageChunkDecoder.swift */,
+				8BAE02D72F0FC53D07E4C /* harness/Services/HarnessWorkoutLiveActivityManager.swift */,
+				8BAF82EC8220BDF6ACF1A /* harness/Services/WorkoutSessionEngine.swift */,
+				8BA0BACC0000000000000001 /* harness/Support/HarnessBackup.swift */,
+				8BAE9F0071042074BE38B /* harness/Support/HarnessAPIConfig.swift */,
+				8BA6A91C4A29E3F8D1C44001 /* harness/Support/HarnessWorkoutControlsState.swift */,
+				8BA5E75F10EBB76BC6548 /* harness/Support/HarnessWorkoutLiveActivityAttributes.swift */,
+				8BAB492815733F45B4708 /* harness/Support/HarnessWorkoutSessionLifecycle.swift */,
+				8BA0DADA0000000000000001 /* harness/Support/HarnessPersistence.swift */,
+				8BA0BACC0000000000000002 /* harness/Views/DataBackupView.swift */,
+				8BC300042FE1000000000001 /* harness/Views/Onboarding/OnboardingFlowView.swift */,
+				8BA70150E570B3855FDA1 /* harness/Views/Session/HarnessActiveSessionBanner.swift */,
+				8BA60A6178830596A7ED4 /* harness/harnessApp.swift */,
+				8BC200012FE0000000000001 /* harness/Auth/HarnessAuthConfiguration.swift */,
+				8BC200052FE0000000000001 /* harness/Auth/HarnessAuthenticationService.swift */,
+				8BC200062FE0000000000001 /* harness/Auth/HarnessAuthenticationView.swift */,
+				8BC200072FE0000000000001 /* harness/Info.plist */,
+				8BC200082FE0000000000001 /* harness/harness.entitlements */,
+				8BC200092FE0000000000001 /* harness/Config/StytchAuth.xcconfig */,
+				8BC2000A2FE000000000001 /* harness/Config/StytchAuth.local.xcconfig.example */,
+				8BAA55E7CA7A10C000001001 /* harness/Assets.xcassets */,
+				8BDF00002FE28A0000000001 /* harness/Fonts/CormorantGaramond-Italic.ttf */,
+			);
+			path = harness;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -57,25 +209,46 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2A2C7F102FC5088A00A1B194 /* Build configuration list for PBXNativeTarget "harness" */;
 			buildPhases = (
-				2A2C80102FC5088A00A1B194 /* Set Dev API Host */,
 				2A2C7F012FC5088A00A1B194 /* Sources */,
 				2A2C7F022FC5088A00A1B194 /* Frameworks */,
 				2A2C7F032FC5088A00A1B194 /* Resources */,
+				8B9E10022FD2000000A1B194 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = harness;
+			packageProductDependencies = (
+				2A34B2BC2FD119B1005BF2E9 /* AISDKProvider */,
+				2A2C80012FC5088A00A1B194 /* SwiftAISDK */,
+				8BC500012FE0000000000001 /* StytchCore */,
+			);
+			productName = harness;
+			productReference = 2A2C7F052FC5088A00A1B194 /* harness.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8B9E10042FD2000000A1B194 /* HarnessLiveActivityExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B9E100A2FD2000000A1B194 /* Build configuration list for PBXNativeTarget "HarnessLiveActivityExtension" */;
+			buildPhases = (
+				8B9E10052FD2000000A1B194 /* Sources */,
+				8B9E10062FD2000000A1B194 /* Frameworks */,
+				8B9E10072FD2000000A1B194 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				2A2C7F072FC5088A00A1B194 /* harness */,
+				8B9E10032FD2000000A1B194 /* HarnessLiveActivityExtension */,
 			);
-			name = harness;
+			name = HarnessLiveActivityExtension;
 			packageProductDependencies = (
-				2A2C80012FC5088A00A1B194 /* SwiftAISDK */,
 			);
-			productName = harness;
-			productReference = 2A2C7F052FC5088A00A1B194 /* harness.app */;
-			productType = "com.apple.product-type.application";
+			productName = HarnessLiveActivityExtension;
+			productReference = 8B9E10002FD2000000A1B194 /* HarnessLiveActivityExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -88,6 +261,9 @@
 				LastUpgradeCheck = 2650;
 				TargetAttributes = {
 					2A2C7F042FC5088A00A1B194 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					8B9E10042FD2000000A1B194 = {
 						CreatedOnToolsVersion = 26.5;
 					};
 				};
@@ -103,6 +279,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				2A2C80002FC5088A00A1B194 /* XCRemoteSwiftPackageReference "swift-ai-sdk" */,
+				8BC400012FE0000000000001 /* XCRemoteSwiftPackageReference "stytch-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2A2C7F062FC5088A00A1B194 /* Products */;
@@ -110,6 +287,7 @@
 			projectRoot = "";
 			targets = (
 				2A2C7F042FC5088A00A1B194 /* harness */,
+				8B9E10042FD2000000A1B194 /* HarnessLiveActivityExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -119,36 +297,63 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8BBA55E7CA7A10C000001001 /* harness/Assets.xcassets in Resources */,
+				8BDF00012FE28A0000000001 /* harness/Fonts/CormorantGaramond-Italic.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B9E10072FD2000000A1B194 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		2A2C80102FC5088A00A1B194 /* Set Dev API Host */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Set Dev API Host";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(SRCROOT)/harness/Support/HarnessAPIHost.generated.swift",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "set -e\nOUT=\"${SRCROOT}/harness/Support/HarnessAPIHost.generated.swift\"\nHOST=\"127.0.0.1\"\nif [ \"${CONFIGURATION}\" = \"Debug\" ]; then\n  for IFACE in en0 en1; do\n    CANDIDATE=$(ipconfig getifaddr \"${IFACE}\" 2>/dev/null || true)\n    if [ -n \"${CANDIDATE}\" ]; then\n      HOST=\"${CANDIDATE}\"\n      break\n    fi\n  done\nfi\nprintf '%s\\n' \\\n  '// Generated at build time — do not edit.' \\\n  'import Foundation' \\\n  '' \\\n  'enum HarnessAPIHost {' \\\n  \"    static let developmentBaseURL = \\\"http://${HOST}:3000\\\"\" \\\n  '}' \\\n  > \"${OUT}\"\n";
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
 		2A2C7F012FC5088A00A1B194 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8BB3AD1E5F8DF5954F5AD /* harness/App/HarnessModelContainer.swift in Sources */,
+				8BB312E57056AE2495625 /* harness/AppRootView.swift in Sources */,
+				8BBCB3C1A7EFC513B4AE9 /* harness/AppTheme.swift in Sources */,
+				8BB461AA63E1B67C6ABCE /* harness/AssistantHomeView.swift in Sources */,
+				8BB18887E84BD54757B7E /* harness/BootstrapView.swift in Sources */,
+				8BB8B036E4968C4E60A42 /* harness/HarnessAppCoordinator.swift in Sources */,
+				8BBE7B5A3649139A0C769 /* harness/HarnessAssistantError.swift in Sources */,
+				8BBAAB063E637617E648E /* harness/Models/Exercise.swift in Sources */,
+				8BC310012FE1000000000001 /* harness/Models/OnboardingState.swift in Sources */,
+				8BC310022FE1000000000001 /* harness/Models/WorkoutRoutineDay.swift in Sources */,
+				8BC310032FE1000000000001 /* harness/Models/WorkoutRoutineExercise.swift in Sources */,
+				8BB1B84999726ABE994AA /* harness/Models/SessionExercise.swift in Sources */,
+				8BB39B1E5099B72015A58 /* harness/Models/WorkoutSession.swift in Sources */,
+				8BB000898EB3189124CD1 /* harness/Models/WorkoutSet.swift in Sources */,
+				8BB7065BC2E287960CA54 /* harness/RootView.swift in Sources */,
+				8BB38277222D63E046FD0 /* harness/Services/Backend/HarnessBackendChatClient.swift in Sources */,
+				8BB5A9FFCF13CA1D59E4A /* harness/Services/Backend/HarnessHTTPChatTransport.swift in Sources */,
+				8BBD9D728E64E03E6308F /* harness/Services/Backend/HarnessUIMessageAdapter.swift in Sources */,
+				8BB523258CE50A96132A6 /* harness/Services/Backend/HarnessUIMessageChunkDecoder.swift in Sources */,
+				8BB1AF1F366111888FBC8 /* harness/Services/HarnessWorkoutLiveActivityManager.swift in Sources */,
+				8BBFED937411804B1E6F7 /* harness/Services/WorkoutSessionEngine.swift in Sources */,
+				8BB0BACC0000000000000001 /* harness/Support/HarnessBackup.swift in Sources */,
+				8BBE1BF0CD0CF4326583E /* harness/Support/HarnessAPIConfig.swift in Sources */,
+				8BB6A91C4A29E3F8D1C44001 /* harness/Support/HarnessWorkoutControlsState.swift in Sources */,
+				8BBEA16506B50A1C63BB5 /* harness/Support/HarnessWorkoutLiveActivityAttributes.swift in Sources */,
+				8BB8EBD9FCD5C6F1433C1 /* harness/Support/HarnessWorkoutSessionLifecycle.swift in Sources */,
+				8BB0DADA0000000000000001 /* harness/Support/HarnessPersistence.swift in Sources */,
+				8BB0BACC0000000000000002 /* harness/Views/DataBackupView.swift in Sources */,
+				8BC310042FE1000000000001 /* harness/Views/Onboarding/OnboardingFlowView.swift in Sources */,
+				8BBB8D8DAA1C03D5698EE /* harness/Views/Session/HarnessActiveSessionBanner.swift in Sources */,
+				8BBBFA7949325B4516143 /* harness/harnessApp.swift in Sources */,
+				8BC100012FE0000000000001 /* harness/Auth/HarnessAuthConfiguration.swift in Sources */,
+				8BC100052FE0000000000001 /* harness/Auth/HarnessAuthenticationService.swift in Sources */,
+				8BC100062FE0000000000001 /* harness/Auth/HarnessAuthenticationView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B9E10052FD2000000A1B194 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -281,17 +486,24 @@
 		};
 		2A2C7F112FC5088A00A1B194 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8BC200092FE0000000000001 /* harness/Config/StytchAuth.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = harness/harness.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = FQL3SYMHW4;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = harness/Info.plist;
+				INFOPLIST_KEY_HarnessChatAPIBaseURL = "https://harness-5ogr.vercel.app/";
 				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Harness uses Face ID to keep you signed in securely.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Harness uses the microphone so you can speak to your assistant.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Harness lets you upload gym equipment photos from your library for exercise identification.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Harness converts your speech to text for the assistant.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -302,6 +514,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.jaitly.harness;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -316,17 +532,24 @@
 		};
 		2A2C7F122FC5088A00A1B194 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8BC200092FE0000000000001 /* harness/Config/StytchAuth.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = harness/harness.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = FQL3SYMHW4;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = harness/Info.plist;
+				INFOPLIST_KEY_HarnessChatAPIBaseURL = "https://harness-5ogr.vercel.app/";
 				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Harness uses Face ID to keep you signed in securely.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Harness uses the microphone so you can speak to your assistant.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Harness lets you upload gym equipment photos from your library for exercise identification.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Harness converts your speech to text for the assistant.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -337,6 +560,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = app.jaitly.harness;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -346,6 +573,48 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8B9E10082FD2000000A1B194 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FQL3SYMHW4;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "HarnessLiveActivityExtension-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jaitly.harness.liveactivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8B9E10092FD2000000A1B194 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FQL3SYMHW4;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "HarnessLiveActivityExtension-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.jaitly.harness.liveactivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -370,6 +639,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8B9E100A2FD2000000A1B194 /* Build configuration list for PBXNativeTarget "HarnessLiveActivityExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B9E10082FD2000000A1B194 /* Debug */,
+				8B9E10092FD2000000A1B194 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -381,6 +659,14 @@
 				minimumVersion = 0.17.6;
 			};
 		};
+		8BC400012FE0000000000001 /* XCRemoteSwiftPackageReference "stytch-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stytchauth/stytch-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.99.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -388,6 +674,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2A2C80002FC5088A00A1B194 /* XCRemoteSwiftPackageReference "swift-ai-sdk" */;
 			productName = SwiftAISDK;
+		};
+		2A34B2BC2FD119B1005BF2E9 /* AISDKProvider */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A2C80002FC5088A00A1B194 /* XCRemoteSwiftPackageReference "swift-ai-sdk" */;
+			productName = AISDKProvider;
+		};
+		8BC500012FE0000000000001 /* StytchCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8BC400012FE0000000000001 /* XCRemoteSwiftPackageReference "stytch-ios" */;
+			productName = StytchCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -36,6 +36,14 @@ enum HarnessTheme {
         .system(size: size, weight: weight, design: .default)
     }
 
+    static func editorialHeadingFont(_ size: CGFloat) -> Font {
+        .custom("CormorantGaramond-Italic", size: size, relativeTo: .title2)
+    }
+
+    static func sessionDetailsFont(_ size: CGFloat) -> Font {
+        editorialHeadingFont(size)
+    }
+
     /// UIKit chrome (nav bar titles, etc.) — SF Pro via UIFont.systemFont.
     static func uiFont(size: CGFloat, weight: UIFont.Weight) -> UIFont {
         UIFont.systemFont(ofSize: size, weight: weight)
@@ -45,7 +53,7 @@ enum HarnessTheme {
 struct HarnessScreenBackground: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .background(HarnessTheme.background.ignoresSafeArea())
+            .background(HarnessTheme.background.ignoresSafeArea(.container, edges: .all))
     }
 }
 
@@ -54,31 +62,13 @@ extension View {
         modifier(HarnessScreenBackground())
     }
 
-    /// Floating chat composer: unified glass capsule.
-    func harnessComposerCapsule() -> some View {
-        glassEffect(.regular.interactive(), in: Capsule())
-    }
-
-    func harnessComposerShape(cornerRadius: CGFloat) -> some View {
-        glassEffect(
-            .regular.interactive(),
-            in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        )
-    }
-
     func harnessSurfaceBackground() -> some View {
         background(HarnessTheme.surface, in: HarnessTheme.shape)
     }
 
-    func harnessToolCard() -> some View {
-        background(HarnessTheme.surface, in: HarnessTheme.shape)
-            .overlay {
-                HarnessTheme.shape.strokeBorder(HarnessTheme.divider, lineWidth: 1)
-            }
-    }
 }
 
-/// Navigation bar appearance for the chat shell.
+/// Shared navigation bar appearance.
 enum HarnessChromeAppearance {
     private static var didApply = false
 

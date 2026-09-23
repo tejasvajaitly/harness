@@ -1,6 +1,51 @@
 {
-  "originHash" : "2f0ccbdf0fb11d2b7ef8c82a28b72b67719ccd5fc1966c06b03680c379d1de5d",
+  "originHash" : "36e701a938c50c0d1d0ff3ba43447492f6881c78726ef1b23806b2fe41ae3ee3",
   "pins" : [
+    {
+      "identity" : "interop-ios-for-google-sdks",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/google/interop-ios-for-google-sdks.git",
+      "state" : {
+        "revision" : "040d087ac2267d2ddd4cca36c757d1c6a05fdbfe",
+        "version" : "101.0.0"
+      }
+    },
+    {
+      "identity" : "phonenumberkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/marmelroy/PhoneNumberKit",
+      "state" : {
+        "revision" : "169ab10234347fb19b37441f2867ace896a284b0",
+        "version" : "4.3.0"
+      }
+    },
+    {
+      "identity" : "recaptcha-enterprise-mobile-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/GoogleCloudPlatform/recaptcha-enterprise-mobile-sdk",
+      "state" : {
+        "revision" : "85588690041e63784be7bcb4b631c32565127ba2",
+        "version" : "18.9.1"
+      }
+    },
+    {
+      "identity" : "stytch-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stytchauth/stytch-ios.git",
+      "state" : {
+        "revision" : "0cd6e0ce8d36c734fb3f14f149550707473f356a",
+        "version" : "0.99.0"
+      }
+    },
+    {
+      "identity" : "stytch-ios-dfp",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stytchauth/stytch-ios-dfp.git",
+      "state" : {
+        "revision" : "73e05c602211213a503555c96d5670bf5353e01e",
+        "version" : "1.0.8"
+      }
+    },
     {
       "identity" : "swift-ai-sdk",
       "kind" : "remoteSourceControl",
@@ -17,6 +62,15 @@
       "state" : {
         "revision" : "ca37474853a4b5f59a22c74bfdd449b1f6bc4cc2",
         "version" : "1.8.1"
+      }
+    },
+    {
+      "identity" : "swiftyjson",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SwiftyJSON/SwiftyJSON.git",
+      "state" : {
+        "revision" : "af76cf3ef710b6ca5f8c05f3a31307d44a3c5828",
+        "version" : "5.0.2"
       }
     }
   ],

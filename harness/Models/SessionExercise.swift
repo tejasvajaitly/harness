@@ -1,15 +1,15 @@
 import Foundation
 import SwiftData
 
-/// One exercise slot on a workout plan or a live workout session.
+/// One exercise performed during a session.
 @Model
 final class SessionExercise {
     @Attribute(.unique) var id: UUID
-    var targetSets: Int?
-    var targetRepRange: String?
     var sortOrder: Int
+    /// When the user started this exercise (drives the active timer).
+    var startedAt: Date?
+    var completedAt: Date?
 
-    var plan: WorkoutPlan?
     var session: WorkoutSession?
     var exercise: Exercise?
 
@@ -18,19 +18,17 @@ final class SessionExercise {
 
     init(
         id: UUID = UUID(),
-        plan: WorkoutPlan? = nil,
         session: WorkoutSession? = nil,
         exercise: Exercise? = nil,
-        targetSets: Int? = nil,
-        targetRepRange: String? = nil,
-        sortOrder: Int = 0
+        sortOrder: Int = 0,
+        startedAt: Date? = nil,
+        completedAt: Date? = nil
     ) {
         self.id = id
-        self.plan = plan
         self.session = session
         self.exercise = exercise
-        self.targetSets = targetSets
-        self.targetRepRange = targetRepRange
         self.sortOrder = sortOrder
+        self.startedAt = startedAt
+        self.completedAt = completedAt
     }
 }
